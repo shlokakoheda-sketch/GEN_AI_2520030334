@@ -1,0 +1,41 @@
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+# Step 1: Create documents
+documents = [
+    "Python is used for machine learning",
+    "Java is used for application development",
+    "Deep learning uses neural networks",
+    "Python supports artificial intelligence",
+    "Machine learning algorithms learn from data"
+]
+
+# Step 2: Accept user query
+query = input("Enter your search query: ")
+
+# Step 3: Convert documents into vectors
+vectorizer = TfidfVectorizer()
+
+doc_vectors = vectorizer.fit_transform(documents)
+
+# Step 4: Convert query into vector
+query_vector = vectorizer.transform([query])
+
+# Step 5: Calculate cosine similarity
+similarity_scores = cosine_similarity(
+    query_vector,
+    doc_vectors
+)
+
+# Step 6: Display similarity scores
+print("\nDocument Similarity Scores:")
+
+for i, score in enumerate(similarity_scores[0]):
+    print(f"Document {i+1}: {score:.4f}")
+    print(documents[i])
+
+# Step 7: Find the best matching document
+best_match = similarity_scores.argmax()
+
+print("\nMost Relevant Document:")
+print(documents[best_match])
