@@ -1,0 +1,32 @@
+from sentence_transformers import SentenceTransformer
+
+# Step 1: Load pre-trained embedding model
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+# Step 2: Create sample sentences
+sentences = [
+    "Machine learning is a branch of artificial intelligence",
+    "Deep learning uses neural networks",
+    "Python is a popular programming language",
+    "Artificial intelligence makes machines intelligent",
+    "Students are learning computer science"
+]
+
+# Step 3: Generate embeddings
+embeddings = model.encode(sentences)
+
+# Step 4: Display embedding dimensions
+print("Number of sentences:", len(sentences))
+print("Embedding dimensions:", embeddings.shape)
+
+# Step 5: Display embeddings
+for i, sentence in enumerate(sentences):
+    print("\nSentence:", sentence)
+    print("Embedding:")
+    print(embeddings[i])
+
+# Step 6: Display first five values of each embedding
+print("\nFirst five embedding values:")
+
+for i, embedding in enumerate(embeddings):
+    print(f"Sentence {i+1}: {embedding[:5]}")
